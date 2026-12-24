@@ -10,6 +10,7 @@ import {
   OvalHighlight,
   SparkleStar,
 } from '../components/HandDrawnAccents';
+import { SafeImage } from '../components/SafeImage';
 import { ScrollReveal } from '../components/ScrollReveal';
 
 interface AboutPageProps {
@@ -57,13 +58,24 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             >
               About <OvalHighlight>SOLVLABS</OvalHighlight>
             </h1>
-            <p className="text-[#475467] text-lg sm:text-[19px] leading-[1.65] max-w-[60ch] mx-auto">
-              We are a software engineering and digital solutions company
-              focused on helping organizations solve real operational problems.
-              We bring business understanding, thoughtful design and reliable
-              engineering together to make useful technology accessible and
-              practical.
-            </p>
+            <div className="mx-auto max-w-[60ch] text-center">
+  <h2 className="mb-4 text-3xl font-bold leading-tight text-[#101828] sm:text-4xl">
+    Solving real problems. Creating real impact.
+  </h2>
+
+  <div className="space-y-4 text-lg leading-[1.65] text-[#475467] sm:text-[19px]">
+    <p>
+      SOLVLABS is a software engineering and digital solutions company founded
+      in 2026. We help organizations solve everyday operational challenges with
+      technology that is useful, accessible and practical.
+    </p>
+    <p>
+      We start by understanding your business, then combine thoughtful design
+      with reliable engineering to build solutions that fit the way you work
+      and make a lasting difference.
+    </p>
+  </div>
+</div>
           </div>
         </div>
       </section>

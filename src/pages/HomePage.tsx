@@ -21,7 +21,6 @@ import { HeroShowcasePanels } from '../components/HeroShowcasePanels';
 import { SafeImage } from '../components/SafeImage';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { CardPatternOverlay } from '../components/GeometricPattern';
-import { useFirebase } from '../contexts/FirebaseContext';
 
 interface HomePageProps {
   onNavigate: (to: string) => void;
@@ -80,10 +79,8 @@ const PROCESS_COLORS = [
 ];
 
 export function HomePage({ onNavigate }: HomePageProps) {
-  const { publishedProjects, publishedTeam } = useFirebase();
-  const activeProjects =
-    publishedProjects.length > 0 ? publishedProjects : VERIFIED_PROJECTS;
-  const activeTeam = publishedTeam.length > 0 ? publishedTeam : TEAM_MEMBERS;
+  const activeProjects = VERIFIED_PROJECTS;
+  const activeTeam = TEAM_MEMBERS;
 
   const go = (event: React.MouseEvent<HTMLAnchorElement>, to: string) => {
     if (

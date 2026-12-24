@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Users } from 'lucide-react';
+import { ArrowRight, Mail, Phone, UserRound, Users } from 'lucide-react';
 import { TEAM_MEMBERS } from '../data/siteContent';
 import {
   AsteriskBurst,
@@ -8,15 +8,13 @@ import {
 } from '../components/HandDrawnAccents';
 import { SafeImage } from '../components/SafeImage';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { useFirebase } from '../contexts/FirebaseContext';
 
 interface TeamPageProps {
   onNavigate: (to: string) => void;
 }
 
 export function TeamPage({ onNavigate }: TeamPageProps) {
-  const { publishedTeam } = useFirebase();
-  const activeTeam = publishedTeam.length > 0 ? publishedTeam : TEAM_MEMBERS;
+  const activeTeam = TEAM_MEMBERS;
   const go = (event: React.MouseEvent<HTMLAnchorElement>, to: string) => {
     if (
       event.metaKey ||
@@ -57,10 +55,8 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
             >
               The people behind <OvalHighlight>SOLVLABS.</OvalHighlight>
             </h1>
-            <p className="text-[#475467] text-lg sm:text-[19px] leading-[1.65] max-w-[58ch] mx-auto">
-              This page is ready to feature approved profiles, roles, and
-              backgrounds for the people building and supporting SOLVLABS
-              solutions.
+            <p className="text-[#667085] text-lg leading-[1.6]">
+              We're a diverse group of professionals dedicated to solving complex problems and creating innovative solutions.
             </p>
           </div>
         </div>
@@ -76,26 +72,56 @@ export function TeamPage({ onNavigate }: TeamPageProps) {
                   key={member.id}
                   className="editorial-card rounded-3xl overflow-hidden flex flex-col"
                 >
-                  {member.image && (
-                    <div className="bg-[#E6F7F1]">
+                  <div className="bg-[#E6F7F1] aspect-[4/3] flex items-center justify-center">
+                    {member.image ? (
                       <SafeImage
                         src={member.image}
                         alt={member.imageAlt || member.name}
                         fallbackTitle={member.name}
                         className="w-full aspect-[4/3] object-cover"
                       />
-                    </div>
-                  )}
+                    ) : (
+                      <div
+                        className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white border-[1.75px] border-[#101A2C] text-[#0F7659] flex items-center justify-center"
+                        role="img"
+                        aria-label={`${member.name} profile picture placeholder`}
+                      >
+                        <UserRound className="w-12 h-12" aria-hidden="true" />
+                      </div>
+                    )}
+                  </div>
                   <div className="p-7 flex-1 flex flex-col">
                     <h2 className="font-display font-bold text-[#101A2C] text-xl mb-1">
                       {member.name}
                     </h2>
-                    <p className="text-sm font-medium text-[#20B486] mb-4">
+                    <p className="text-sm font-medium text-[#20B486] mb-5">
                       {member.role}
                     </p>
-                    <p className="text-[#667085] text-[15px] leading-[1.6]">
-                      {member.bio}
-                    </p>
+                    {member.bio && (
+                      <p className="text-[#667085] text-[15px] leading-[1.6] mb-5">
+                        {member.bio}
+                      </p>
+                    )}
+                    <div className="mt-auto space-y-3 pt-1">
+                      {member.email && (
+                        <a
+                          href={`mailto:${member.email}`}
+                          className="flex items-center gap-3 text-[#475467] hover:text-[#0F7659] transition-colors text-sm break-all"
+                        >
+                          <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>{member.email}</span>
+                        </a>
+                      )}
+                      {member.phone && (
+                        <a
+                          href={`tel:${member.phone}`}
+                          className="flex items-center gap-3 text-[#475467] hover:text-[#0F7659] transition-colors text-sm"
+                        >
+                          <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>{member.phone}</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </article>
               ))}

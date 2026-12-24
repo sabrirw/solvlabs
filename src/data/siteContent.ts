@@ -15,8 +15,7 @@ export type RoutePath =
   | '/team'
   | '/contact'
   | '/privacy'
-  | '/terms'
-  | '/admin';
+  | '/terms';
 
 export interface RouteMeta {
   path: RoutePath;
@@ -34,7 +33,6 @@ export interface ServiceItem {
   helpsWith: string[];
   deliverables: string[];
   suitedFor: string[];
-  enquiryOption: string;
 }
 
 export interface ProcessStep {
@@ -81,6 +79,8 @@ export interface TeamMember {
   name: string;
   role: string;
   bio: string;
+  email?: string;
+  phone?: string;
   image?: string;
   imageAlt?: string;
 }
@@ -130,14 +130,6 @@ export const LEGAL_ROUTES: RouteMeta[] = [
       'Starter draft terms of use for the SOLVLABS website preview covering general usage, illustrative examples, and intellectual property.',
   },
 ];
-
-export const ADMIN_ROUTE: RouteMeta = {
-  path: '/admin',
-  label: 'Admin',
-  title: 'Admin Console — SOLVLABS',
-  description:
-    'Protected SOLVLABS management console for enquiries, verified projects, team profiles, and public contact settings.',
-};
 
 export const LEGAL_LINKS: { label: string; href: RoutePath }[] = [
   { label: 'Privacy', href: '/privacy' },
@@ -261,7 +253,6 @@ export const SERVICES: ServiceItem[] = [
       'Teams with unique operational steps that off-the-shelf products miss',
       'Businesses needing a dependable long-term foundation for core processes',
     ],
-    enquiryOption: 'Custom software',
   },
   {
     id: 'digital-transformation',
@@ -288,7 +279,6 @@ export const SERVICES: ServiceItem[] = [
       'Teams managing duplicate data across multiple disconnected systems',
       'Leaders looking for clear, manageable digital modernization steps',
     ],
-    enquiryOption: 'Digital transformation',
   },
   {
     id: 'ai-data',
@@ -315,7 +305,6 @@ export const SERVICES: ServiceItem[] = [
       'Organizations seeking clearer visibility across operational records',
       'Businesses wanting to explore AI and automation responsibly and practically',
     ],
-    enquiryOption: 'AI/data',
   },
   {
     id: 'consultancy-support',
@@ -342,7 +331,6 @@ export const SERVICES: ServiceItem[] = [
       'Teams seeking an independent review of current systems or proposals',
       'Businesses needing steady, dependable support after software delivery',
     ],
-    enquiryOption: 'Consultancy/support',
   },
 ];
 
@@ -484,11 +472,32 @@ export const SOLUTION_EXAMPLES: SolutionExample[] = [
  */
 export const VERIFIED_PROJECTS: VerifiedProject[] = [];
 
-/**
- * Approved real team member profiles will appear here once supplied.
- * Intentionally empty so no fabricated staff, roles, or portraits are ever shown.
- */
-export const TEAM_MEMBERS: TeamMember[] = [];
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'ngamba-ishimwe-sabri',
+    name: 'Ngamba Ishimwe Sabri',
+    role: 'CEO',
+    bio: '',
+    email: 'ishimwengambasabri@gmail.com',
+    phone: '0712345678',
+  },
+  {
+    id: 'cyuzuzo-pacis',
+    name: 'CYUZUZO Pacis',
+    role: 'Backend Engineer',
+    bio: '',
+    email: 'kingdenver250@gmail.com',
+    phone: '0781234567',
+  },
+  {
+    id: 'ngabo-nziza-issa',
+    name: 'Ngabo Nziza Issa',
+    role: 'Frontend Designer & UI/UX',
+    bio: '',
+    email: 'ngabonzizaisa2@gmail.com',
+    phone: '078888888',
+  },
+];
 
 export const ABOUT_OBJECTIVES = [
   'Digitize inefficient processes',
@@ -524,31 +533,6 @@ export const ABOUT_VALUES = [
     explanation: 'Keep learning and improving.',
   },
 ];
-
-export const CONTACT_FORM_OPTIONS = {
-  helpTopics: [
-    'Custom software',
-    'Digital transformation',
-    'AI/data',
-    'Integration/cloud',
-    'Consultancy/support',
-    'Not sure',
-  ],
-  // Easy to configure later when commercial bands are approved
-  budgetRanges: [
-    'Not yet defined',
-    'Under discussion after discovery',
-    'Small focused engagement',
-    'Medium multi-phase project',
-    'Larger transformation initiative',
-  ],
-  timelines: [
-    'Flexible / exploring options',
-    'Within the next 1–2 months',
-    'Within the next 3–6 months',
-    'Longer-term planning',
-  ],
-};
 
 /**
  * Placeholder config for future approved contact & social details.

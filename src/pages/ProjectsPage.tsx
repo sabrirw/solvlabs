@@ -12,7 +12,6 @@ import {
 import { SafeImage } from '../components/SafeImage';
 import { PortalShowcaseDeck } from '../components/PortalShowcaseDeck';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { useFirebase } from '../contexts/FirebaseContext';
 
 interface ProjectsPageProps {
   onNavigate: (to: string) => void;
@@ -28,9 +27,7 @@ const FILTER_OPTIONS: { id: ExampleFilter; label: string }[] = [
 ];
 
 export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
-  const { publishedProjects } = useFirebase();
-  const activeProjects =
-    publishedProjects.length > 0 ? publishedProjects : VERIFIED_PROJECTS;
+  const activeProjects = VERIFIED_PROJECTS;
   const [activeFilter, setActiveFilter] = useState<ExampleFilter>('all');
 
   const go = (event: React.MouseEvent<HTMLAnchorElement>, to: string) => {
@@ -87,7 +84,7 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             <p className="text-[#475467] text-lg sm:text-[19px] leading-[1.65] max-w-[58ch] mx-auto">
               {activeProjects.length > 0
                 ? 'Explore approved case studies detailing the challenge, approach, solution, and outcomes.'
-                : 'This portfolio is structured to present verified case studies once approved for publication. In the meantime, explore clearly labeled solution examples.'}
+                : 'Discover illustrative examples of how we can help your team solve complex problems and create innovative solutions.'}
             </p>
           </div>
         </div>
@@ -168,24 +165,6 @@ export function ProjectsPage({ onNavigate }: ProjectsPageProps) {
             </div>
           ) : (
             <>
-              {/* Transparency Notice */}
-              <ScrollReveal variant="up">
-                <div
-                  role="note"
-                  className="mb-10 rounded-2xl bg-[#E6F7F1] border border-[#B5E6D6] px-5 py-4 flex items-start gap-3.5 text-[#101A2C]"
-                >
-                  <Info
-                    className="w-5 h-5 text-[#20B486] shrink-0 mt-0.5"
-                    aria-hidden="true"
-                  />
-                  <p className="text-sm sm:text-[15px] leading-[1.55] text-[#1E293B]">
-                    <strong>Solution examples only:</strong> The items below are
-                    illustrative examples of systems SOLVLABS can build. They are
-                    not completed client case studies. Approved projects will be
-                    published here when verified details are available.
-                  </p>
-                </div>
-              </ScrollReveal>
 
               {/* Native Fanned Portal & Dashboard Deck */}
               <ScrollReveal variant="scale" className="mb-14">

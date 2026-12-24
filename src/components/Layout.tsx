@@ -10,7 +10,6 @@ import {
   type RoutePath,
 } from '../data/siteContent';
 import { PageBackgroundPattern } from './GeometricPattern';
-import { useFirebase } from '../contexts/FirebaseContext';
 
 interface LayoutProps {
   currentPath: RoutePath;
@@ -22,7 +21,6 @@ const LEFT_NAV_PATHS: RoutePath[] = ['/', '/about', '/services', '/projects'];
 const RIGHT_NAV_PATHS: RoutePath[] = ['/our-process', '/team'];
 
 export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
-  const { contactSettings } = useFirebase();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [currentYear, setCurrentYear] = useState<number>(() =>
@@ -126,23 +124,10 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
   const leftRoutes = ROUTES.filter((r) => LEFT_NAV_PATHS.includes(r.path));
   const rightRoutes = ROUTES.filter((r) => RIGHT_NAV_PATHS.includes(r.path));
 
-  const liveEmail = contactSettings?.email || CONTACT_DETAILS.email || '';
-  const livePhone = contactSettings?.phone || CONTACT_DETAILS.phone || '';
-  const liveLocation =
-    contactSettings?.location || CONTACT_DETAILS.location || '';
-  const liveSocials: { label: string; href: string }[] = [
-    ...(contactSettings?.linkedinUrl
-      ? [{ label: 'LinkedIn', href: contactSettings.linkedinUrl }]
-      : []),
-    ...(contactSettings?.githubUrl
-      ? [{ label: 'GitHub', href: contactSettings.githubUrl }]
-      : []),
-    ...(contactSettings?.xUrl
-      ? [{ label: 'X (Twitter)', href: contactSettings.xUrl }]
-      : []),
-  ];
-  const socialLinks =
-    liveSocials.length > 0 ? liveSocials : CONTACT_DETAILS.socialLinks;
+  const liveEmail = CONTACT_DETAILS.email || '';
+  const livePhone = CONTACT_DETAILS.phone || '';
+  const liveLocation = CONTACT_DETAILS.location || '';
+  const socialLinks = CONTACT_DETAILS.socialLinks;
 
   const hasContactDetails =
     Boolean(liveEmail) ||
@@ -162,11 +147,10 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
 
       {/* Signature Centered-Wordmark Studio Header (no fixed children inside backdrop-blur!) */}
       <header
-        className={`sticky top-0 z-50 transition-colors duration-200 ${
-          isScrolled || mobileMenuOpen
+        className={`sticky top-0 z-50 transition-colors duration-200 ${isScrolled || mobileMenuOpen
             ? 'bg-white/95 backdrop-blur-md'
             : 'bg-[#F8F9FC]/95 backdrop-blur-sm'
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-10">
           <div className="h-[74px] flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-4 border-b border-[#D8DFEC]">
@@ -183,11 +167,10 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                     href={route.path}
                     onClick={(e) => handleLinkClick(e, route.path)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`nav-underline text-[13.5px] xl:text-sm font-medium whitespace-nowrap shrink-0 py-1 transition-colors ${
-                      isActive
+                    className={`nav-underline text-[13.5px] xl:text-sm font-medium whitespace-nowrap shrink-0 py-1 transition-colors ${isActive
                         ? 'text-[#101A2C] font-semibold'
                         : 'text-[#667085] hover:text-[#101A2C]'
-                    }`}
+                      }`}
                   >
                     {route.label}
                   </a>
@@ -221,11 +204,10 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                       href={route.path}
                       onClick={(e) => handleLinkClick(e, route.path)}
                       aria-current={isActive ? 'page' : undefined}
-                      className={`nav-underline text-[13.5px] xl:text-sm font-medium whitespace-nowrap shrink-0 py-1 transition-colors ${
-                        isActive
+                      className={`nav-underline text-[13.5px] xl:text-sm font-medium whitespace-nowrap shrink-0 py-1 transition-colors ${isActive
                           ? 'text-[#101A2C] font-semibold'
                           : 'text-[#667085] hover:text-[#101A2C]'
-                      }`}
+                        }`}
                     >
                       {route.label}
                     </a>
@@ -237,11 +219,10 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                 href="/contact"
                 onClick={(e) => handleLinkClick(e, '/contact')}
                 aria-current={currentPath === '/contact' ? 'page' : undefined}
-                className={`hidden sm:inline-flex items-center justify-center gap-1.5 rounded-full border-[1.5px] text-[13.5px] xl:text-sm font-semibold px-4 xl:px-4.5 py-2 min-h-[40px] whitespace-nowrap shrink-0 transition-colors ${
-                  currentPath === '/contact'
+                className={`hidden sm:inline-flex items-center justify-center gap-1.5 rounded-full border-[1.5px] text-[13.5px] xl:text-sm font-semibold px-4 xl:px-4.5 py-2 min-h-[40px] whitespace-nowrap shrink-0 transition-colors ${currentPath === '/contact'
                     ? 'border-[#20B486] bg-[#20B486] text-[#101A2C]'
                     : 'border-[#20B486] bg-white hover:bg-[#20B486] text-[#101A2C] hover:border-[#101A2C]'
-                }`}
+                  }`}
               >
                 Discuss a Project
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -302,17 +283,15 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                     href={route.path}
                     onClick={(e) => handleLinkClick(e, route.path)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center justify-between px-5 py-3.5 min-h-[50px] rounded-2xl border-[1.5px] text-base font-semibold transition-colors ${
-                      isActive
+                    className={`flex items-center justify-between px-5 py-3.5 min-h-[50px] rounded-2xl border-[1.5px] text-base font-semibold transition-colors ${isActive
                         ? 'bg-[#20B486] border-[#101A2C] text-[#101A2C]'
                         : 'bg-white border-[#D8DFEC] text-[#101A2C] hover:border-[#101A2C] active:bg-[#E6F7F1]'
-                    }`}
+                      }`}
                   >
                     <span>{route.label}</span>
                     <ArrowUpRight
-                      className={`w-4 h-4 shrink-0 ${
-                        isActive ? 'text-[#101A2C]' : 'text-[#0F7659]'
-                      }`}
+                      className={`w-4 h-4 shrink-0 ${isActive ? 'text-[#101A2C]' : 'text-[#0F7659]'
+                        }`}
                       aria-hidden="true"
                     />
                   </a>
@@ -500,18 +479,27 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                   )}
                 </div>
               ) : (
-                <p className="text-sm text-[#CBD5E1] leading-relaxed">
-                  Verified contact and social details will appear here once
-                  published. Visit the{' '}
+                <div className="contact-details flex flex-wrap gap-4">
                   <a
-                    href="/contact"
-                    onClick={(e) => handleLinkClick(e, '/contact')}
-                    className="text-[#6EE7C4] hover:text-white underline underline-offset-4 transition-colors"
+                    href="tel:+250799429690"
+                    className="phone group inline-flex items-center gap-3.5 rounded-2xl border border-gray-200 bg-white py-3.5 pl-3.5 pr-5 text-gray-900 no-underline shadow-sm transition hover:border-blue-600 hover:shadow-lg hover:shadow-blue-600/15 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-blue-600 motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none"
                   >
-                    Contact page
-                  </a>{' '}
-                  to send a project enquiry.
-                </p>
+                    <span
+                      aria-hidden="true"
+                      className="grid h-11 w-11 place-items-center rounded-xl bg-blue-50 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white motion-reduce:transition-none"
+                    >
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor"
+                        strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+                      </svg>
+                    </span>
+
+                    <span className="flex flex-col leading-tight">
+                      <span className="text-xs text-gray-500">Call us</span>
+                      <span className="text-lg font-semibold tabular-nums">0799 429 690</span>
+                    </span>
+                  </a>
+                </div>
               )}
             </div>
           </div>
@@ -534,13 +522,6 @@ export function Layout({ currentPath, onNavigate, children }: LayoutProps) {
                     {item.label}
                   </a>
                 ))}
-              <a
-                href="/admin"
-                onClick={(e) => handleLinkClick(e, '/admin')}
-                className="text-[#CBD5E1] hover:text-[#6EE7C4] transition-colors"
-              >
-                Admin
-              </a>
               <p className="tabular-nums">
                 {COMPANY_INFO.name} <span aria-hidden="true">·</span>{' '}
                 {currentYear}

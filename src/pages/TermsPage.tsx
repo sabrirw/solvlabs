@@ -21,9 +21,9 @@ const TERMS_SECTIONS = [
     ],
   },
   {
-    title: '3. Contact enquiry submissions',
+    title: '3. Contact features',
     body: [
-      'Project enquiries submitted through the contact form are validated and stored securely for review by authorized SOLVLABS administrators. Submitting an enquiry starts a conversation and does not constitute a binding contract or guaranteed response window.',
+      'Contact form submissions are sent by email to the SOLVLABS team. Sending an enquiry starts a conversation and does not constitute a binding contract or guarantee a response window.',
     ],
   },
   {
@@ -35,7 +35,7 @@ const TERMS_SECTIONS = [
   {
     title: '5. Acceptable use',
     body: [
-      'Visitors agree to use this website lawfully and not to attempt to disrupt, reverse-engineer, scrape maliciously, or misuse the site or its forms.',
+      'Visitors agree to use this website lawfully and not to attempt to disrupt, reverse-engineer, scrape maliciously, or misuse the site or its content.',
     ],
   },
   {

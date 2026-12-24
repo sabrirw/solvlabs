@@ -8,23 +8,23 @@ interface PrivacyPageProps {
 
 const PRIVACY_SECTIONS = [
   {
-    title: '1. Enquiry storage and access controls',
+    title: '1. Contact enquiry handling',
     body: [
-      `This website uses Firebase Firestore to store project enquiries submitted through the contact form for ${COMPANY_INFO.name}. Submitted enquiries are restricted by security rules so only authorized, verified administrators can read or manage them.`,
+      `The contact form sends submitted enquiries by email to ${COMPANY_INFO.name}. This site does not store enquiries in a database.`,
       'Before launching commercially, this starter draft should be reviewed by qualified legal counsel and updated with approved entity details, retention periods, and applicable regional disclosures.',
     ],
   },
   {
     title: '2. Information you choose to share',
     body: [
-      'When you submit the contact form, we store your name, work email address, optional organization and role, selected service topic, project description, optional budget or timeline preferences, and submission timestamp.',
-      'Please avoid submitting confidential passwords, sensitive personal data, or regulated records through any general website enquiry form.',
+      'The contact form sends your name, email address, optional organization and role, selected service topic, project description, and privacy acknowledgement to our configured email inbox.',
+      'Please avoid submitting confidential passwords, sensitive personal data, or regulated records through the enquiry form.',
     ],
   },
   {
-    title: '3. How submitted information would be used',
+    title: '3. Use of information',
     body: [
-      'Enquiry details are intended solely to understand your operational challenge, respond to your message, and prepare follow-up discussions regarding potential software engineering or digital transformation services.',
+      'Enquiry details are used to understand your request and respond. Email providers may process and retain messages according to their own policies.',
       `${COMPANY_INFO.name} does not state any intent to sell personal information to third parties.`,
     ],
   },
@@ -43,7 +43,7 @@ const PRIVACY_SECTIONS = [
   {
     title: '6. Your privacy choices and updates',
     body: [
-      'Once live contact channels are published, this section should explain how visitors can request access to, correction of, or deletion of submitted enquiry records. This policy draft may be updated as the website evolves.',
+      'Contact the SOLVLABS team through the enquiry form to ask about information you have submitted. This policy draft may be updated as the website evolves.',
     ],
   },
 ];

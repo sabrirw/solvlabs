@@ -129,16 +129,11 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   </p>
 
                   <a
-                    href={`/contact?service=${encodeURIComponent(service.enquiryOption)}`}
-                    onClick={(e) =>
-                      go(
-                        e,
-                        `/contact?service=${encodeURIComponent(service.enquiryOption)}`
-                      )
-                    }
+                    href="/contact"
+                    onClick={(e) => go(e, '/contact')}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[#20B486] hover:bg-[#29C494] text-[#101A2C] text-sm font-semibold px-6 py-3.5 min-h-[46px] transition-colors whitespace-nowrap"
                   >
-                    Request a proposal
+                    Contact availability
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>
